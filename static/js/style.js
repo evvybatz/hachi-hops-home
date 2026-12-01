@@ -123,8 +123,10 @@ export function kawaiiFace(ctx, x, y, s = 1, mood = "happy") {
     ctx.ellipse(0, 3.2, 1.1, 1.4, 0, 0, Math.PI * 2);
     ctx.stroke();
   } else {                                              // tiny "w" smile
-    ctx.beginPath();
+    ctx.beginPath();                                    // two separate little curves (no line across)
     ctx.arc(-1, 2.6, 1.1, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
     ctx.arc(1, 2.6, 1.1, 0.1 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
   }

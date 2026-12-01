@@ -30,9 +30,13 @@ FETCH_SWAPS = {
 
 
 def main() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "api").mkdir(parents=True)
+    OUT.mkdir(exist_ok=True)
+    for child in OUT.iterdir():                   # empty the folder, but keep the folder itself
+        if child.is_dir():                        # (VS Code may have it open, which blocks deleting it)
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+    (OUT / "api").mkdir()
 
     client = app.test_client()
 
