@@ -10,7 +10,7 @@ Web Audio (all sound and music is generated live, no audio files)
 
 ## Play
 
-- **Online:** [open the GitHub Pages link in this repo's About box](https://evvybatz.github.io/hachi-hops-home/).
+- **Online:** [Hachi Hops Home](https://evvybatz.github.io/hachi-hops-home/).
 - **On your computer:** see [Run it locally](#run-it-locally).
 
 ## Features
