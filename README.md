@@ -1,4 +1,4 @@
-# Hachi Hops Home! 🌸
+# Hachi Hops Home!
 
 A cute browser platform game inspired by the manga *Nana*. Play as Hachi (Nana Komatsu) on her way from a snowy
 hometown to a fresh start in Tokyo: dodge pigeons, bounce off awnings, grab your tickets and bentos, and find Room 707.
