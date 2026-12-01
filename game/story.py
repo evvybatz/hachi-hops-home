@@ -73,8 +73,8 @@ SCENES = {
         "backdrop": 4,
         "bags": True,
         "lines": [
-            line(H, "happy", "We bought sooo much! Cushions, cups, fairy lights and a pink kettle with a face!"),
-            line(N, "annoyed", "A kettle with a face. Of course."),
+            line(H, "happy", "We bought sooo much! Cushions, fairy lights and the cutest strawberry glass cups!"),
+            line(N, "annoyed", "Strawberry glass cups. Of course."),
             line(H, "happy", "Let's throw a housewarming party tonight! Everyone is coming at eight!"),
             line(N, "annoyed", "Eight? It's almost eight."),
             line(H, "hurt", "EEEK! The guests will be here any second! Help me set up before the doorbell rings!"),
