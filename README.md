@@ -10,7 +10,7 @@ Web Audio (all sound and music is generated live, no audio files)
 
 ## Play
 
-- **Online:** open the GitHub Pages link in this repo's About box.
+- **Online:** [open the GitHub Pages link in this repo's About box](https://evvybatz.github.io/hachi-hops-home/).
 - **On your computer:** see [Run it locally](#run-it-locally).
 
 ## Features
@@ -48,57 +48,6 @@ python app.py
 ```
 
 Then open <http://127.0.0.1:5000>.
-
-Debug mode is **off** by default. For development only, turn it on with `set HACHI_DEBUG=1` (Windows) or
-`export HACHI_DEBUG=1` (macOS/Linux) before running. For a real deployment use a production server, for example
-`gunicorn app:app`, behind HTTPS.
-
-## Publish on GitHub Pages
-
-GitHub Pages hosts plain files only, so export a static copy of the game first:
-
-```bash
-python export_static.py
-```
-
-This fills the `docs/` folder. In the repo go to **Settings → Pages → Deploy from a branch**, pick `main` and `/docs`.
-Run the script again after any change to the game.
-
-## How it works
-
-- **Python owns the rules and data:** level layouts, physics numbers, key bindings, story text and the player/hearts model.
-  Flask serves them as JSON (`/api/config`, `/api/levels`, `/api/story`, `/api/sprites`).
-- **The browser runs the game:** `game.js` runs a fixed 60-step-per-second loop, so the game plays at the same speed on any screen,
-  and draws everything on a `<canvas>`.
-
-## Security
-
-This project went through a security review. The game runs in the browser, has no accounts, no database and no player-typed input,
-so the attack surface is small. What was found and fixed:
-
-| Finding | Fix |
-|---|---|
-| Flask **debug mode** was on by default (stack traces, source paths and an interactive console) | Off by default; opt in with `HACHI_DEBUG=1` |
-| Server **version banner** in every response | Generic `Server` header |
-| **No security headers** | Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
-| **No `.gitignore`** (risk of committing secrets later) | Added, covering `.env`, keys and `__pycache__` |
-
-Errors now return a short generic message and details go only to the server log. Run the security tests with:
-
-```bash
-pip install pytest
-python -m pytest tests -v
-```
-
-The 109 tests cover input validation, forged score/level requests, error handling, safe browser output and configuration.
-
-**Known limitations**
-
-- **Game state lives in the browser.** Score, level and lives can be changed by a player with developer tools. This is fine for a
-  single-player game with no leaderboard. A leaderboard or saved progress would need server-side checks.
-- The Google Fonts stylesheet is loaded from an outside site (no integrity check). Self-hosting the font would remove this.
-
-See [`SECURITY_FINDINGS.md`](SECURITY_FINDINGS.md) for the full findings log.
 
 ## Project layout
 
@@ -142,4 +91,4 @@ platform-game/
 - **Cursor**: feature development
 - **Claude**: security review, hardening and the test suite
 
-AI-generated code was security-reviewed and tested before release. See the Security section for what that review found.
+AI-generated code was security-reviewed and tested before release.
